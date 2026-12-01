@@ -21,6 +21,12 @@ Mở http://localhost:5173.
 
 `npm run generate -- --count 100 --seed 7 --difficulty expert` để chỉnh số lượng, seed và độ khó. Cùng seed và cùng số lượng thì luôn ra cùng bộ đề.
 
+## Deploy
+
+Mỗi lần push lên `main`, workflow [deploy.yml](.github/workflows/deploy.yml) chạy lint, test, build rồi đưa lên GitHub Pages: https://greattn.github.io/killer_sudoku/
+
+Lần đầu cần bật trong repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
 ## Cấu trúc
 
 ```
