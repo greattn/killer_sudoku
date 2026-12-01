@@ -1,0 +1,76 @@
+import { useEffect } from 'react'
+import { Board } from './components/Board'
+import { Controls } from './components/Controls'
+import { GamePicker } from './components/GamePicker'
+import { NumberPad } from './components/NumberPad'
+import { StatusBar } from './components/StatusBar'
+import { formatTime } from './game/format'
+import { useKeyboard, useTimer } from './game/hooks'
+import { randomPuzzle } from './game/library'
+import { useGame } from './game/store'
+import { useNewGame } from './game/useNewGame'
+
+export default function App() {
+  const puzzle = useGame((s) => s.puzzle)
+  const solved = useGame((s) => s.solved)
+  const mistakes = useGame((s) => s.mistakes)
+  const elapsed = useGame((s) => s.elapsed)
+  const { start } = useNewGame()
+
+  // Lần đầu mở app (chưa có ván nào được lưu): nạp một đề trung bình.
+  useEffect(() => {
+    if (useGame.getState().puzzle) return
+    let cancelled = false
+    randomPuzzle('medium', new Set()).then((p) => {
+      if (!cancelled && !useGame.getState().puzzle) useGame.getState().load(p)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useKeyboard()
+  useTimer()
+
+  return (
+    <main className="app">
+      <header className="app__header">
+        <h1>Killer Sudoku</h1>
+        {puzzle && <span className="app__puzzle-name">{puzzle.name}</span>}
+      </header>
+
+      <div className="game">
+        <section className="game__board">
+          <StatusBar />
+          <div className="board-wrap">
+            <Board />
+            {solved && puzzle && (
+              <div className="win" role="status">
+                <p className="win__title">Hoàn thành!</p>
+                <p className="win__stats">
+                  {formatTime(elapsed)} · {mistakes} lỗi
+                </p>
+                <button
+                  type="button"
+                  className="control control--on"
+                  onClick={() => start(puzzle.difficulty, { confirm: false })}
+                >
+                  Ván tiếp theo
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <aside className="game__panel">
+          <GamePicker />
+          <Controls />
+          <NumberPad />
+          <p className="hint">
+            Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số để ghi chú, mũi tên để di chuyển.
+          </p>
+        </aside>
+      </div>
+    </main>
+  )
+}
