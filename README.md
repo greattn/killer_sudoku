@@ -102,6 +102,7 @@ type Puzzle = {
 ## Luật chơi
 
 - Điền sai (khác đáp án) thì số hiện màu đỏ và tính một lỗi. Hoàn tác không xoá lỗi.
+- Nhập số vào ô "Số ván" cạnh nút "Ván mới" để mở đúng "Ván #n" của độ khó đang chọn.
 - Sai đủ 10 lần thì thua: bàn cờ bị khoá, đồng hồ dừng, có thể chơi lại ván đó hoặc chọn ván mới. Giới hạn nằm ở `MAX_MISTAKES` trong [store.ts](src/game/store.ts).
 
 ## Phím tắt

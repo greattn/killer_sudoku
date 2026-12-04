@@ -5,6 +5,10 @@ import { useGame } from './store'
 export function useKeyboard() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Đang gõ vào ô nhập (ví dụ ô số ván) thì để phím cho ô đó.
+      const t = e.target
+      if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) return
+
       const game = useGame.getState()
       const mod = e.ctrlKey || e.metaKey
 

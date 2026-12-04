@@ -16,6 +16,12 @@ export function loadPack(difficulty: Difficulty): Promise<Puzzle[]> {
   return pending
 }
 
+/** Đề "Ván #n" (đánh số từ 1 theo thứ tự trong bộ đề), hoặc null nếu không có. */
+export async function puzzleByNumber(difficulty: Difficulty, n: number): Promise<Puzzle | null> {
+  if (!Number.isInteger(n) || n < 1) return null
+  return (await loadPack(difficulty))[n - 1] ?? null
+}
+
 /** Chọn ngẫu nhiên một đề chưa chơi. Nếu đã chơi hết thì chọn trong toàn bộ (trừ `exclude`). */
 export async function randomPuzzle(difficulty: Difficulty, played: ReadonlySet<string>): Promise<Puzzle> {
   const all = await loadPack(difficulty)

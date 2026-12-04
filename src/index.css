@@ -310,6 +310,52 @@ kbd {
   font-weight: 600;
 }
 
+.picker__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.jump {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jump__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.jump__input::-webkit-outer-spin-button,
+.jump__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.jump__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.control.jump__go {
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.jump__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
 .control.picker__new {
   justify-content: center;
 }
