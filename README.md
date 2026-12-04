@@ -99,6 +99,11 @@ type Puzzle = {
 
 Ô được đánh số 0–80 theo hàng: `index = row * 9 + col`.
 
+## Luật chơi
+
+- Điền sai (khác đáp án) thì số hiện màu đỏ và tính một lỗi. Hoàn tác không xoá lỗi.
+- Sai đủ 10 lần thì thua: bàn cờ bị khoá, đồng hồ dừng, có thể chơi lại ván đó hoặc chọn ván mới. Giới hạn nằm ở `MAX_MISTAKES` trong [store.ts](src/game/store.ts).
+
 ## Phím tắt
 
 | Phím | Tác dụng |

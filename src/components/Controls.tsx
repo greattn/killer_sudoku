@@ -1,7 +1,7 @@
-import { useGame } from '../game/store'
+import { isOver, useGame } from '../game/store'
 
 export function Controls() {
-  const canUndo = useGame((s) => s.history.length > 0 && !s.solved)
+  const canUndo = useGame((s) => s.history.length > 0 && !isOver(s))
   const noteMode = useGame((s) => s.noteMode)
   const undo = useGame((s) => s.undo)
   const erase = useGame((s) => s.erase)

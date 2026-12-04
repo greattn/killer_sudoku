@@ -130,6 +130,10 @@ kbd {
   font-weight: 600;
 }
 
+.status__value--danger {
+  color: var(--error);
+}
+
 .status__value--time {
   font-variant-numeric: tabular-nums;
 }
@@ -244,6 +248,13 @@ kbd {
   font-size: 2rem;
   font-weight: 700;
   color: var(--accent);
+}
+.win--lost .win__title {
+  color: var(--error);
+}
+.win__actions {
+  display: flex;
+  gap: 8px;
 }
 .win__stats {
   color: var(--muted);

@@ -1,5 +1,5 @@
 import { DIFFICULTY_LABEL, formatTime } from '../game/format'
-import { useGame } from '../game/store'
+import { MAX_MISTAKES, useGame } from '../game/store'
 
 export function StatusBar() {
   const puzzle = useGame((s) => s.puzzle)
@@ -16,7 +16,9 @@ export function StatusBar() {
       </div>
       <div className="status__item">
         <span className="status__label">Lỗi</span>
-        <span className="status__value">{mistakes}</span>
+        <span className={mistakes >= MAX_MISTAKES - 2 ? 'status__value status__value--danger' : 'status__value'}>
+          {mistakes}/{MAX_MISTAKES}
+        </span>
       </div>
       <div className="status__item">
         <span className="status__label">Thời gian</span>

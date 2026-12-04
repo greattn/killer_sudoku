@@ -6,6 +6,9 @@ import type { Puzzle } from '../puzzle/types'
 
 const HISTORY_LIMIT = 300
 
+/** Sai tới số lần này thì thua ván. */
+export const MAX_MISTAKES = 10
+
 type Snapshot = {
   values: number[]
   /** Ghi chú mỗi ô dạng bitmask: bit d bật nghĩa là có ghi chú số d. */
@@ -57,6 +60,12 @@ const freshGame = (puzzle: Puzzle): Partial<GameData> => ({
   solved: false,
 })
 
+/** Thua khi sai đủ MAX_MISTAKES lần (suy ra từ số lỗi, không lưu riêng). */
+export const isLost = (s: Pick<GameData, 'mistakes' | 'solved'>) => !s.solved && s.mistakes >= MAX_MISTAKES
+
+/** Ván đã kết thúc (thắng hoặc thua): không cho sửa bàn cờ, dừng đồng hồ. */
+export const isOver = (s: Pick<GameData, 'mistakes' | 'solved'>) => s.solved || isLost(s)
+
 export const isWrong = (puzzle: Puzzle, values: number[], i: number) =>
   values[i] !== 0 && values[i] !== puzzle.solution[i]
 
@@ -75,8 +84,9 @@ export const useGame = create<GameState>()(
 
       /** Trả về ô đang chọn nếu được phép sửa, ngược lại null. */
       const editable = () => {
-        const { puzzle, selected, solved } = get()
-        if (!puzzle || selected === null || solved || puzzle.givens[selected]) return null
+        const state = get()
+        const { puzzle, selected } = state
+        if (!puzzle || selected === null || isOver(state) || puzzle.givens[selected]) return null
         return { puzzle, i: selected }
       }
 
@@ -163,22 +173,24 @@ export const useGame = create<GameState>()(
         },
 
         undo: () => {
-          const { history, future, values, notes, solved } = get()
+          const state = get()
+          const { history, future, values, notes } = state
           const prev = history.at(-1)
-          if (!prev || solved) return
+          if (!prev || isOver(state)) return
           set({ ...prev, history: history.slice(0, -1), future: [...future, { values, notes }] })
         },
 
         redo: () => {
-          const { history, future, values, notes, solved } = get()
+          const state = get()
+          const { history, future, values, notes } = state
           const next = future.at(-1)
-          if (!next || solved) return
+          if (!next || isOver(state)) return
           set({ ...next, future: future.slice(0, -1), history: [...history, { values, notes }] })
         },
 
         tick: () => {
-          const { puzzle, solved, elapsed } = get()
-          if (puzzle && !solved) set({ elapsed: elapsed + 1 })
+          const state = get()
+          if (state.puzzle && !isOver(state)) set({ elapsed: state.elapsed + 1 })
         },
       }
     },

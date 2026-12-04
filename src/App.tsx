@@ -7,12 +7,14 @@ import { StatusBar } from './components/StatusBar'
 import { formatTime } from './game/format'
 import { useKeyboard, useTimer } from './game/hooks'
 import { randomPuzzle } from './game/library'
-import { useGame } from './game/store'
+import { MAX_MISTAKES, isLost, useGame } from './game/store'
 import { useNewGame } from './game/useNewGame'
 
 export default function App() {
   const puzzle = useGame((s) => s.puzzle)
   const solved = useGame((s) => s.solved)
+  const lost = useGame(isLost)
+  const restart = useGame((s) => s.restart)
   const mistakes = useGame((s) => s.mistakes)
   const elapsed = useGame((s) => s.elapsed)
   const { start } = useNewGame()
@@ -57,6 +59,24 @@ export default function App() {
                 >
                   Ván tiếp theo
                 </button>
+              </div>
+            )}
+            {lost && puzzle && (
+              <div className="win win--lost" role="status">
+                <p className="win__title">Thua rồi</p>
+                <p className="win__stats">Đã sai {MAX_MISTAKES} lần</p>
+                <div className="win__actions">
+                  <button type="button" className="control" onClick={restart}>
+                    Chơi lại ván này
+                  </button>
+                  <button
+                    type="button"
+                    className="control control--on"
+                    onClick={() => start(puzzle.difficulty, { confirm: false })}
+                  >
+                    Ván mới
+                  </button>
+                </div>
               </div>
             )}
           </div>
