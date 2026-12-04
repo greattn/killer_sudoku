@@ -24,7 +24,8 @@ export function NumberPad() {
             type="button"
             className="numpad__key"
             disabled={left === 0 && !noteMode}
-            onClick={() => input(d)}
+            // Shift + click đảo chế độ cho lần bấm này, giống Shift + phím số.
+            onClick={(e) => input(d, e.shiftKey ? !noteMode : undefined)}
             aria-label={noteMode ? `Ghi chú số ${d}` : `Điền số ${d}`}
           >
             <span className="numpad__digit">{d}</span>

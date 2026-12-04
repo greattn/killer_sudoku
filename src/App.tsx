@@ -87,7 +87,7 @@ export default function App() {
           <Controls />
           <NumberPad />
           <p className="hint">
-            Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số để ghi chú, mũi tên để di chuyển.
+            Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số hoặc <kbd>Shift</kbd> + click để ghi chú, mũi tên để di chuyển.
           </p>
         </aside>
       </div>

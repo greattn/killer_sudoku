@@ -109,7 +109,7 @@ type Puzzle = {
 | Phím | Tác dụng |
 |---|---|
 | 1–9 | Điền số |
-| Shift + 1–9 | Ghi chú (hoặc điền số khi đang bật chế độ ghi chú) |
+| Shift + 1–9, Shift + click nút số | Ghi chú (hoặc điền số khi đang bật chế độ ghi chú) |
 | N | Bật/tắt chế độ ghi chú |
 | Mũi tên | Di chuyển ô chọn |
 | Backspace, Delete, 0 | Xoá ô |
