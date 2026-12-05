@@ -39,7 +39,7 @@ src/
     generator.ts     Bộ tạo đề và tham số độ khó (PROFILES)
     random.ts        Bộ sinh số ngẫu nhiên có seed
     pack.ts          Định dạng file bộ đề
-    packs/           Bộ đề đã sinh: easy/medium/hard/expert.json
+    packs/           Bộ đề đã sinh: easy/medium/hard/expert/master.json
     fromApi.ts       Chuyển dữ liệu dạng API sudoku.com sang Puzzle (không dùng trong app)
   game/
     library.ts       Tải bộ đề theo độ khó (tách file, tải khi cần), chọn đề chưa chơi
@@ -81,6 +81,7 @@ tests/               Test bằng node:test
 | Trung bình | Cần quy tắc 45 | ≤ 34 |
 | Khó | Cần quy tắc 45 | ≤ 29, cage tới 5 ô |
 | Chuyên gia | Phải đoán, tối đa 30 lần | ≤ 30 |
+| Bậc thầy | Phải đoán 10–300 lần | ≤ 25, cage tới 6 ô |
 
 Để so sánh, ván "chuyên gia" #362 của sudoku.com rơi vào mức cần quy tắc 45, không phải đoán, 32 cage, tức là mức Trung bình theo thang này. Đây là thang tạm: bộ giải dùng ít kỹ thuật hơn người chơi giỏi, nên "phải đoán" ở đây chưa chắc là người phải đoán.
 

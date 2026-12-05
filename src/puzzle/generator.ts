@@ -24,6 +24,8 @@ export type DifficultyProfile = {
   maxCages: number
   /** Số lần đoán tối đa của bộ giải, tránh đề quá khó với người chơi. */
   maxGuesses: number
+  /** Số lần đoán tối thiểu, để mức cao nhất thật sự khó hơn mức dưới. Mặc định 0. */
+  minGuesses?: number
 }
 
 // Mốc so sánh: ván "chuyên gia" #362 của sudoku.com cần quy tắc 45, không phải đoán, 32 cage.
@@ -32,6 +34,15 @@ export const PROFILES: Record<Difficulty, DifficultyProfile> = {
   medium: { sizeWeights: [0, 0.5, 4, 4, 1.5], maxSize: 4, technique: 1, maxCages: 34, maxGuesses: 0 },
   hard: { sizeWeights: [0, 0.3, 3, 4, 2.5, 0.7], maxSize: 5, technique: 1, maxCages: 29, maxGuesses: 0 },
   expert: { sizeWeights: [0, 0.2, 2.5, 3.5, 3, 1.5], maxSize: 5, technique: 2, maxCages: 30, maxGuesses: 30 },
+  // Cage tới 6 ô, ít cage, bộ giải phải đoán nhiều lần. Sinh chậm (vài giây mỗi đề).
+  master: {
+    sizeWeights: [0, 0, 1, 2.5, 3.5, 2.5, 1.2],
+    maxSize: 6,
+    technique: 2,
+    maxCages: 25,
+    minGuesses: 10,
+    maxGuesses: 300,
+  },
 }
 
 export type GeneratedPuzzle = {
@@ -221,7 +232,8 @@ export function generate(rng: Rng, difficulty: Difficulty, maxAttempts = 300): G
   const distance = (p: GeneratedPuzzle) =>
     Math.abs(p.technique - profile.technique) * 1000 +
     Math.max(0, p.cages.length - profile.maxCages) * 10 +
-    Math.max(0, p.guesses - profile.maxGuesses)
+    Math.max(0, p.guesses - profile.maxGuesses) +
+    Math.max(0, (profile.minGuesses ?? 0) - p.guesses)
   let best: GeneratedPuzzle | null = null
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {

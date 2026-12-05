@@ -1,4 +1,4 @@
-export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert'
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'expert' | 'master'
 
 export type Cage = {
   /** Chỉ số ô (0–80, đánh theo hàng), đã sắp xếp tăng dần. */

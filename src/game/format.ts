@@ -5,9 +5,10 @@ export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   medium: 'Trung bình',
   hard: 'Khó',
   expert: 'Chuyên gia',
+  master: 'Bậc thầy',
 }
 
-export const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard', 'expert']
+export const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard', 'expert', 'master']
 
 /** Định dạng số giây thành mm:ss (hoặc h:mm:ss). */
 export function formatTime(seconds: number): string {

@@ -328,8 +328,8 @@ kbd {
 }
 
 .picker__levels {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -337,7 +337,8 @@ kbd {
 }
 
 .picker__level {
-  padding: 7px 2px;
+  flex: 1 1 auto;
+  padding: 7px 4px;
   border: 0;
   border-radius: 7px;
   background: transparent;

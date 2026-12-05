@@ -6,7 +6,7 @@
 import { generate } from '../src/puzzle/generator.ts'
 import { createRng } from '../src/puzzle/random.ts'
 
-for (const d of ['easy', 'medium', 'hard', 'expert'] as const) {
+for (const d of ['easy', 'medium', 'hard', 'expert', 'master'] as const) {
   const rng = createRng(7)
   const t = performance.now()
   const out = Array.from({ length: 10 }, () => generate(rng, d))

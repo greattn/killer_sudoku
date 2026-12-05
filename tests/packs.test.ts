@@ -10,7 +10,7 @@ import { readJson, root } from './helpers.ts'
 const files = readdirSync(join(root, 'src/puzzle/packs')).filter((f) => f.endsWith('.json'))
 
 test('có bộ đề cho cả bốn độ khó', () => {
-  assert.deepEqual(files.sort(), ['easy.json', 'expert.json', 'hard.json', 'medium.json'])
+  assert.deepEqual(files.sort(), ['easy.json', 'expert.json', 'hard.json', 'master.json', 'medium.json'])
 })
 
 for (const file of files) {

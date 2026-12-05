@@ -3,7 +3,7 @@
  *
  *   npm run generate                          # 50 đề mỗi độ khó, seed 1
  *   npm run generate -- --count 100 --seed 7
- *   npm run generate -- --difficulty expert
+ *   npm run generate -- --difficulty master
  *
  * Cùng seed và cùng số lượng thì luôn ra cùng bộ đề.
  */
@@ -16,8 +16,14 @@ import { type Pack, encodeCages } from '../src/puzzle/pack.ts'
 import { createRng } from '../src/puzzle/random.ts'
 import type { Difficulty } from '../src/puzzle/types.ts'
 
-const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard', 'expert']
-const SEED_OFFSET: Record<Difficulty, number> = { easy: 0, medium: 1_000_003, hard: 2_000_003, expert: 3_000_017 }
+const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard', 'expert', 'master']
+const SEED_OFFSET: Record<Difficulty, number> = {
+  easy: 0,
+  medium: 1_000_003,
+  hard: 2_000_003,
+  expert: 3_000_017,
+  master: 4_000_037,
+}
 
 const { values } = parseArgs({
   options: {
