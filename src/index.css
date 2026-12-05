@@ -144,6 +144,51 @@ kbd {
   position: relative;
 }
 
+/* Tạm dừng: làm mờ hẳn bàn cờ để không nhìn trộm được, và chặn click. */
+.board-wrap--paused .board {
+  filter: blur(9px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.win.win--paused {
+  background: transparent;
+  backdrop-filter: none;
+}
+.win--paused .win__title {
+  color: var(--ink);
+}
+
+.status__time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pause-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.pause-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--ink);
+}
+.pause-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.pause-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .board {
   display: block;
   width: 100%;

@@ -17,6 +17,8 @@ export default function App() {
   const restart = useGame((s) => s.restart)
   const mistakes = useGame((s) => s.mistakes)
   const elapsed = useGame((s) => s.elapsed)
+  const paused = useGame((s) => s.paused)
+  const togglePause = useGame((s) => s.togglePause)
   const { start } = useNewGame()
 
   // Lần đầu mở app (chưa có ván nào được lưu): nạp một đề trung bình.
@@ -44,8 +46,17 @@ export default function App() {
       <div className="game">
         <section className="game__board">
           <StatusBar />
-          <div className="board-wrap">
+          <div className={paused ? 'board-wrap board-wrap--paused' : 'board-wrap'}>
             <Board />
+            {paused && (
+              <div className="win win--paused" role="status">
+                <p className="win__title">Tạm dừng</p>
+                <p className="win__stats">{formatTime(elapsed)}</p>
+                <button type="button" className="control control--on" onClick={togglePause}>
+                  Chơi tiếp
+                </button>
+              </div>
+            )}
             {solved && puzzle && (
               <div className="win" role="status">
                 <p className="win__title">Hoàn thành!</p>
@@ -87,7 +98,7 @@ export default function App() {
           <Controls />
           <NumberPad />
           <p className="hint">
-            Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số hoặc <kbd>Shift</kbd> + click để ghi chú, mũi tên để di chuyển.
+            Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số hoặc <kbd>Shift</kbd> + click để ghi chú, mũi tên để di chuyển, <kbd>P</kbd> để tạm dừng.
           </p>
         </aside>
       </div>

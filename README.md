@@ -115,6 +115,7 @@ type Puzzle = {
 | Mũi tên | Di chuyển ô chọn |
 | Backspace, Delete, 0 | Xoá ô |
 | Ctrl+Z / Ctrl+Y | Hoàn tác / làm lại |
+| P | Tạm dừng / chơi tiếp (bàn cờ bị làm mờ, đồng hồ dừng) |
 | Esc | Bỏ chọn |
 
 ## Lưu ý

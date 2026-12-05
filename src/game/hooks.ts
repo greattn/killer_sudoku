@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useGame } from './store'
 
-/** Phím tắt: 1–9 điền số, Shift+số ghi chú, mũi tên di chuyển, Backspace xoá, N bật/tắt ghi chú, Ctrl+Z/Y hoàn tác/làm lại. */
+/** Phím tắt: 1–9 điền số, Shift+số ghi chú, mũi tên di chuyển, Backspace xoá, N bật/tắt ghi chú, P tạm dừng, Ctrl+Z/Y hoàn tác/làm lại. */
 export function useKeyboard() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -49,6 +49,10 @@ export function useKeyboard() {
         case 'n':
         case 'N':
           game.toggleNoteMode()
+          break
+        case 'p':
+        case 'P':
+          game.togglePause()
           break
         case 'Escape':
           game.select(null)

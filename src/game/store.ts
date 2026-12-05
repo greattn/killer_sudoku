@@ -25,6 +25,8 @@ type GameData = Snapshot & {
   /** Thời gian chơi, tính bằng giây. */
   elapsed: number
   solved: boolean
+  /** Tạm dừng: đồng hồ dừng, không sửa được bàn cờ, bàn cờ bị làm mờ. */
+  paused: boolean
   /** Id các đề đã giải xong. */
   completed: string[]
 }
@@ -36,6 +38,8 @@ type GameActions = {
   select: (i: number | null) => void
   move: (dr: number, dc: number) => void
   toggleNoteMode: () => void
+  /** Tạm dừng hoặc chơi tiếp. Không có tác dụng khi ván đã kết thúc. */
+  togglePause: () => void
   /** Điền số d vào ô đang chọn. `asNote` ghi đè chế độ ghi chú hiện tại. */
   input: (d: number, asNote?: boolean) => void
   erase: () => void
@@ -58,6 +62,7 @@ const freshGame = (puzzle: Puzzle): Partial<GameData> => ({
   mistakes: 0,
   elapsed: 0,
   solved: false,
+  paused: false,
 })
 
 /** Thua khi sai đủ MAX_MISTAKES lần (suy ra từ số lỗi, không lưu riêng). */
@@ -86,7 +91,7 @@ export const useGame = create<GameState>()(
       const editable = () => {
         const state = get()
         const { puzzle, selected } = state
-        if (!puzzle || selected === null || isOver(state) || puzzle.givens[selected]) return null
+        if (!puzzle || selected === null || state.paused || isOver(state) || puzzle.givens[selected]) return null
         return { puzzle, i: selected }
       }
 
@@ -101,6 +106,7 @@ export const useGame = create<GameState>()(
         mistakes: 0,
         elapsed: 0,
         solved: false,
+        paused: false,
         completed: [],
 
         load: (puzzle) => {
@@ -123,6 +129,13 @@ export const useGame = create<GameState>()(
         },
 
         toggleNoteMode: () => set((s) => ({ noteMode: !s.noteMode })),
+
+        togglePause: () => {
+          const state = get()
+          if (!state.puzzle) return
+          if (state.paused) set({ paused: false })
+          else if (!isOver(state)) set({ paused: true })
+        },
 
         input: (d, asNote) => {
           const target = editable()
@@ -176,7 +189,7 @@ export const useGame = create<GameState>()(
           const state = get()
           const { history, future, values, notes } = state
           const prev = history.at(-1)
-          if (!prev || isOver(state)) return
+          if (!prev || state.paused || isOver(state)) return
           set({ ...prev, history: history.slice(0, -1), future: [...future, { values, notes }] })
         },
 
@@ -184,13 +197,13 @@ export const useGame = create<GameState>()(
           const state = get()
           const { history, future, values, notes } = state
           const next = future.at(-1)
-          if (!next || isOver(state)) return
+          if (!next || state.paused || isOver(state)) return
           set({ ...next, future: future.slice(0, -1), history: [...history, { values, notes }] })
         },
 
         tick: () => {
           const state = get()
-          if (state.puzzle && !isOver(state)) set({ elapsed: state.elapsed + 1 })
+          if (state.puzzle && !state.paused && !isOver(state)) set({ elapsed: state.elapsed + 1 })
         },
       }
     },
@@ -205,6 +218,7 @@ export const useGame = create<GameState>()(
         mistakes: s.mistakes,
         elapsed: s.elapsed,
         solved: s.solved,
+        paused: s.paused,
         completed: s.completed,
       }),
     },
