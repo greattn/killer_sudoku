@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Board } from './components/Board'
+import { Calculator } from './components/Calculator'
 import { Controls } from './components/Controls'
 import { GamePicker } from './components/GamePicker'
 import { NumberPad } from './components/NumberPad'
@@ -97,6 +98,7 @@ export default function App() {
           <GamePicker />
           <Controls />
           <NumberPad />
+          <Calculator />
           <p className="hint">
             Phím <kbd>1</kbd>–<kbd>9</kbd> để điền, <kbd>Shift</kbd> + số hoặc <kbd>Shift</kbd> + click để ghi chú, mũi tên để di chuyển, <kbd>P</kbd> để tạm dừng.
           </p>

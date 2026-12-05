@@ -105,6 +105,13 @@ type Puzzle = {
 - Nhập số vào ô "Số ván" cạnh nút "Ván mới" để mở đúng "Ván #n" của độ khó đang chọn.
 - Sai đủ 10 lần thì thua: bàn cờ bị khoá, đồng hồ dừng, có thể chơi lại ván đó hoặc chọn ván mới. Giới hạn nằm ở `MAX_MISTAKES` trong [store.ts](src/game/store.ts).
 
+## Máy tính
+
+Mục **Máy tính** ở cột bên phải (bấm để mở) có hai phần:
+
+- **Phép tính nhanh:** gõ biểu thức như `45 - 12 - 7`, kết quả hiện ngay. Nút `45 -`, `90 -`, `135 -` trừ cả biểu thức đang gõ khỏi tổng của 1, 2, 3 hàng/cột/khối (quy tắc 45).
+- **Tổ hợp cage:** nhập tổng và số ô (hoặc bấm "Lấy cage đang chọn") để xem mọi bộ số có thể. Bấm vào một số để đánh dấu bắt buộc có, bấm lần nữa để loại trừ. Phía dưới tóm tắt số luôn có và số không thể có.
+
 ## Phím tắt
 
 | Phím | Tác dụng |
